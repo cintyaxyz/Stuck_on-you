@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stuck — LANY | Code Typing Animation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app ratio-16-9">
+    <!-- Floating HUD Controls (Press H to toggle) -->
+    <header id="hud" class="hud">
+      <div class="hud-left">
+        <span class="hud-badge">LANY — Stuck (0:00 – 3:03)</span>
+        <button id="playBtn" class="btn btn-primary">▶ Play</button>
+        <button id="restartBtn" class="btn">↺ Restart</button>
+        <span id="timeDisplay" class="time-display">00:00.0</span>
+        <input id="seekBar" class="seek-bar" type="range" min="0" max="183" step="0.1" value="0" title="Seek timeline" />
+      </div>
+
+      <div class="hud-center">
+        <label class="hud-field">
+          <span>User</span>
+          <input id="usernameInput" type="text" value="lany.dev" maxlength="16" />
+        </label>
+        <button id="ratioBtn" class="btn">16:9 Wide</button>
+      </div>
+
+      <div class="hud-right">
+        <label class="btn file-btn" title="Ganti file audio (.mp3/.wav)">
+          ♪ Audio
+          <input id="audioInput" type="file" accept="audio/*" hidden />
+        </label>
+        <button id="recordBtn" class="btn" title="Rekam tab + audio ke .webm">● Record</button>
+        <button id="hideHudBtn" class="btn" title="Sembunyikan kontrol (Tekan H)">Hide (H)</button>
+      </div>
+    </header>
+
+    <!-- Main Stage -->
+    <main id="stage" class="stage">
+      <div class="ambient-glow"></div>
+      <div class="scanlines"></div>
+      <div class="vignette"></div>
+
+      <!-- 3D Camera Rig -->
+      <div id="cameraRig" class="camera-rig">
+        <div id="editorWindow" class="editor-window">
+          <!-- Titlebar & Tabs -->
+          <div class="titlebar">
+            <div class="window-dots">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <div class="tabs">
+              <div class="tab active">
+                <span class="ts-icon">TS</span>
+                <span>stuckOnYou.ts</span>
+                <span class="tab-close">×</span>
+              </div>
+              <div class="tab">
+                <span class="ts-icon">TS</span>
+                <span id="secondaryTabName">lany.d.ts</span>
+                <span class="tab-close">×</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Breadcrumb -->
+          <div class="breadcrumb">
+            <span id="projectName">LANY</span>
+            <span class="sep">›</span>
+            <span>src</span>
+            <span class="sep">›</span>
+            <span>stuckOnYou.ts</span>
+            <span class="sep">›</span>
+            <span class="symbol">f</span>
+            <span>stuckOnYou</span>
+          </div>
+
+          <!-- Code Editor Body -->
+          <div class="editor-body">
+            <div id="gutter" class="gutter"></div>
+            <div id="codeArea" class="code-area">
+              <div id="linesContainer" class="lines-container">
+                <div id="linesList"></div>
+                <div id="caret" class="caret"></div>
+                <!-- Autocomplete Popup -->
+                <div id="autocomplete" class="autocomplete hidden">
+                <div class="ac-item">
+                  <span class="ac-kind method">m</span>
+                  <span class="ac-label">stayWith</span>
+                  <span class="ac-detail">(you: Person)</span>
+                </div>
+                <div class="ac-item selected">
+                  <span class="ac-kind method">m</span>
+                  <span class="ac-label">stuckOn</span>
+                  <span class="ac-detail">(you: Forever)</span>
+                </div>
+                <div class="ac-item">
+                  <span class="ac-kind prop">p</span>
+                  <span class="ac-label">stillHere</span>
+                  <span class="ac-detail">readonly true</span>
+                </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Terminal Panel -->
+          <div id="terminalPanel" class="terminal-panel">
+            <div class="terminal-header">
+              <span class="term-tab">PROBLEMS</span>
+              <span class="term-tab">OUTPUT</span>
+              <span class="term-tab active">TERMINAL</span>
+              <span class="term-tab">DEBUG CONSOLE</span>
+            </div>
+            <div id="terminalBody" class="terminal-body"></div>
+          </div>
+
+          <!-- Status Bar -->
+          <div class="statusbar">
+            <div class="status-left">
+              <span class="status-pill">⎇ main*</span>
+              <span id="statusUser">lany.dev</span>
+              <span>0 ⊗ 0 ⚠</span>
+            </div>
+            <div class="status-right">
+              <span>Ln <span id="statusLn">1</span>, Col <span id="statusCol">1</span></span>
+              <span>TypeScript</span>
+              <span>UTF-8</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Lyric Caption Overlay (optional, matches TikTok vibe) -->
+      <div id="lyricPill" class="lyric-pill">Press Play to start</div>
+    </main>
+
+    <audio id="audioEl" src="stuck-lany.mp3" preload="auto"></audio>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
